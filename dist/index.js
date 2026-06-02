@@ -28957,7 +28957,7 @@ async function run() {
             owner: context.repo.owner,
             repo: context.repo.repo
         });
-        const linearComment = comments.data.find(comment => comment.performed_via_github_app?.slug === 'linear' &&
+        const linearComment = comments.data.find(comment => comment.performed_via_github_app?.slug?.startsWith('linear') &&
             comment.body?.includes('href="https://linear.app/'));
         if (linearComment) {
             core.notice(`Found Linear ticket.`);
