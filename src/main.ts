@@ -25,6 +25,7 @@ export async function run(): Promise<void> {
 
     console.log(`Comments: ${JSON.stringify(comments)}`);
     core.notice(`Comments: ${JSON.stringify(comments)}`);
+    core.error(`Comments: ${JSON.stringify(comments)}`);
     
     const linearComment = comments.data.find(
       comment =>
@@ -40,8 +41,8 @@ export async function run(): Promise<void> {
         repo: context.repo.repo,
         body: `No Linear ticket found for this pull request. Please link an issue in Linear by mentioning the ticket.`
       })
-      core.error(`No Linear ticket found.`)
-      core.setFailed('No Linear ticket found.')
+      core.error(`No Linear ticket found`)
+      core.setFailed('No Linear ticket found')
     }
   } catch (error) {
     // Fail the workflow run if an error occurs
