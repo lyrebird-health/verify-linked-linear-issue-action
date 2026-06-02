@@ -23,6 +23,7 @@ export async function run(): Promise<void> {
       repo: context.repo.repo
     })
 
+    console.log(`Comments: ${JSON.stringify(comments)}`);
     core.notice(`Comments: ${JSON.stringify(comments)}`);
     
     const linearComment = comments.data.find(
