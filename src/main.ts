@@ -23,6 +23,8 @@ export async function run(): Promise<void> {
       repo: context.repo.repo
     })
 
+    core.notice(`Comments: ${JSON.stringify(comments)}`);
+    
     const linearComment = comments.data.find(
       comment =>
         comment.performed_via_github_app?.slug?.startsWith('linear') &&
