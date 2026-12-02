@@ -1,5 +1,6 @@
 import * as core from '@actions/core'
 import * as github from '@actions/github'
+import { isLinearComment } from './linear'
 
 /**
  * The main function for the action.
@@ -23,11 +24,7 @@ export async function run(): Promise<void> {
       repo: context.repo.repo
     })
 
-    const linearComment = comments.data.find(
-      comment =>
-        comment.performed_via_github_app?.slug?.startsWith('linear') &&
-        comment.body?.includes('href="https://linear.app/')
-    )
+    const linearComment = comments.data.find(isLinearComment)
     if (linearComment) {
       core.notice(`Found Linear ticket.`)
     } else {
